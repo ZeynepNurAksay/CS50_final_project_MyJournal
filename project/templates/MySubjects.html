@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}
+    MyTasks Page
+{% endblock %}
+{% block content %}
+    <table class="table table-hover table-dark">
+        <thead>
+            <tr class="table-danger">
+                <th scope="col" style="text-align: center;">Subject</th>
+                <th scope="col" style="text-align: center;">My Marks</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for subject in subjects %}
+                <tr class="table-primary">
+                    <td style="text-align: center;">{{subject.subject}}</td>
+                    <td style="text-align: center;"><a href="{{ url_for('myMarks', subject_name=subject.subject) }}"><button class="btn btn-light btn-block btn-primary">Add/See Marks</button></a></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('addSubjects') }}"><button class="btn btn-dark btn-block btn-primary" style="margin-left: 500px;">Add Subject</button></a>
+{% endblock %}      

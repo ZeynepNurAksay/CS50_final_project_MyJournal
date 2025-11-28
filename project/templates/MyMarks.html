@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}
+    MyTasks Page
+{% endblock %}
+{% block content %}
+    <table class="table table-hover table-dark">
+        <thead>
+            <tr class="table-danger">
+                <th scope="col" style="text-align: center;">Type</th>
+                <th scope="col" style="text-align: center;">Mark</th>
+                <th scope="col" style="text-align: center;">Weight</th>
+                <th scope="col" style="text-align: center;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mark in marks %}
+                <tr class="table-primary">
+                    <td style="text-align: center;">{{mark.type}}</td>
+                    <td style="text-align: center;">{{mark.mark}}/100</td>
+                    <td style="text-align: center;">{{mark.weight}}%</td>
+                    <td style="text-align: center;"><a href="{{ url_for('editMarks', subject_name=subject_name) }}"><button class="btn btn-light btn-block btn-primary">Edit</button></a></td>
+                </tr>
+            {% endfor %}
+            
+            {% if weight == 100 %}
+            <tr class="table-primary">
+                <td style="text-align: center;">Total</td>
+                <td style="text-align: center;">{{ avg }}/100</td>
+                <td style="text-align: center;">{{ weight }}%</td>
+                <td style="text-align: center;"></td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('addMarks') }}"><button class="btn btn-dark btn-block btn-primary" style="margin-left: 500px;">Add Mark</button></a>
+{% endblock %}      

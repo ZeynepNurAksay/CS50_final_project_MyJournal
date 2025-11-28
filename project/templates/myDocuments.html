@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{%  block title %}
+    Notes Page
+{% endblock %}
+
+{% block content %}
+<table class="table table-hover table-dark">
+    <thead>
+        <tr class="table-danger">
+            <th scope="col" style="text-align: center;">Subject</th>
+            <th scope="col" style="text-align: center;">Go To Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for note in notes %}
+            <tr class="table-primary">
+                <td style="text-align: center;">{{note.name}}</td>
+                <td style="text-align: center;"><a href="{{ url_for('myNotes', nname=note.name) }}"><button class="btn btn-light btn-block btn-primary">See Notes</button></a></td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('addDocuments') }}"><button class="btn btn-dark btn-block btn-primary" style="margin-left: 500px;">Add Document</button></a>
+{% endblock %}

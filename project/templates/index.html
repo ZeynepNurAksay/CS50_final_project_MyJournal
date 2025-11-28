@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{%  block title %}
+    Home Page
+{% endblock %}
+{% block content %}
+    <div id="links">
+        <!-- image is taken from https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.computerhope.com%2Fjargon%2Ft%2Ftask.htm&psig=AOvVaw33mcWWRJXDzBKdmqi7gWEG&ust=1636901109584000&source=images&cd=vfe&ved=0CAsQjRxqFwoTCKCEnP3JlfQCFQAAAAAdAAAAABAD-->
+        <div><img src="{{url_for('static', filename='images/task.png')}}" alt="task" class="image"><a href="{{url_for('myTasks')}}" id="MyTasks">MyTasks</a></div>
+        <!--image is taken from https://eduvationnet.co.za/wp-content/uploads/2018/06/17DEAEB9-E957-42E6-8DFE-EBC98C2D99A6.jpg-->
+        <div id="mark"><img src="{{url_for('static', filename='images/mark.webp')}}" alt="mark" class="image"><a href="{{url_for('mySubjects')}}" id="MyMarks">MyMarks</a></div>
+        <!--image is taken from https://cdn4.vectorstock.com/i/1000x1000/24/03/notes-vector-19192403.jpg-->
+        <div id="documents"><img src="{{url_for('static', filename='images/documents.jpg')}}" alt="documents" class="image"><a href="{{url_for('myDocuments')}}" id="MyDocuments">MyDocs</a></div>
+    </div>
+{% endblock %}

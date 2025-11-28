@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}
+    MyTasks Page
+{% endblock %}
+{% block content %}
+    <table class="table table-hover table-dark">
+        <thead>
+            <tr class="table-danger">
+                <th scope="col" style="text-align: center;">Subtitle</th>
+                <th scope="col" style="text-align: center;">See Content</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for note in notes %}
+                <tr class="table-primary">
+                    <td style="text-align: center;">{{note.name}}</td>
+                    <td style="text-align: center;"><a href="{{ url_for('seeNotes', nname=note.name, document=nname) }}"><button class="btn btn-light btn-block btn-primary">See Content</button></a></td>
+                </tr>
+            {% endfor %}
+            
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('addNotes', nname=nname) }}"><button class="btn btn-dark btn-block btn-primary" style="margin-left: 500px;">Add Notes</button></a>
+{% endblock %}      

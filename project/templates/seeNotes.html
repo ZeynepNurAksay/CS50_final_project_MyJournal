@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{%  block title %}
+    Notes Page
+{% endblock %}
+
+{% block content %}
+
+    {% for paragraph in text %}
+        <div style="font-family: Monospace; margin-left: 20px; margin-right: 20px;">
+            <p>{{paragraph}}</p>
+        </div>
+    {% endfor %}    
+    <br>
+    <div style="margin-top: 50px;">
+        <a href="{{ url_for('addContent', nname=nname, document=document) }}"><button class="btn btn-dark btn-block btn-primary" style="margin-left: 500px;">Add Content</button></a>
+    </div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}
+    MyTasks Page
+{% endblock %}
+{% block content %}
+
+    <table class="table table-hover table-dark">
+        <thead>
+            <tr class="table-danger">
+                <th scope="col" style="text-align: center;">Subject</th>
+                <th scope="col" style="text-align: center;">Due Date</th>
+                <th scope="col" style="text-align: center;">Task</th>
+                <th scope="col" style="text-align: center;">Days Left</th>
+                <th scope="col" style="text-align: center;">Status</th>
+                <th scope="col" style="text-align: center;">Mark as</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+                <tr class="table-primary">
+                    <td style="text-align: center;">{{task.subject}}</td>
+                    <td style="text-align: center;">{{task.due_date}}</td>
+                    <td style="text-align: center;">{{task.task}}</td>
+                    <td style="text-align: center;" id="demo">{{(task.due_date - now)}}</td>
+                    <td style="text-align: center;">
+                        {% if task.status == 'incompleted' %}
+                        <p style="color: red;">INCOMPLETED</p>
+                        {% endif %}
+
+                        {% if task.status == 'completed' %}
+                        <p style="color: green;">COMPLETED</p>
+                        {% endif %}
+                        </td>
+                    <td style="text-align: center;">
+                        {% if task.status == 'incompleted' %}
+                        <a href="{{ url_for('changeStatusToCompleted', tid=task.id) }}"><button class="btn btn-light btn-block btn-primary" style="color: green; font-weight: bold;">DONE &#10003;</button></a>
+                        {% endif %}
+
+                        {% if task.status == 'completed' %}
+                        <a href="{{ url_for('changeStatusToIncompleted', tid=task.id) }}"><button class="btn btn-light btn-block btn-primary" style="color: red; font-weight: bold;">UNDO &#10060;</button></a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('addTask') }}"><button class="btn btn-dark btn-block btn-primary" style="margin-left: 500px;">Add Task</button></a>
+{% endblock %}      

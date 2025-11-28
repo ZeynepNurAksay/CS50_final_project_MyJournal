@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Add Task Page
+{% endblock %}
+
+{% block content %}
+<div class="container" style="width: 500px; height: 450px; padding-top: 0;">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <p style="text-align: center; margin-top: 0;"><span id="M" style="color: black; font-size: 30px;">M</span><span id="y" style="font-size: 30px;">y</span><span id="journal" style="font-size: 50px;">Journal</span></p>
+        <h1 class="h3 mb-3 font-weight-normal" style="text-align: center;">
+            Add Mark
+        </h1>
+
+        {{ form.type.label() }}
+        {{ form.type(class="form-control", placeholder="Type") }}
+
+        {{ form.mark.label() }}
+        {{ form.mark(class="form-control", placeholder="Mark") }}
+
+        {{ form.weight.label() }}
+        {{ form.weight(class="form-control", placeholder="Weight") }}
+
+        <div style="padding: 0; text-align: center; margin-top: 10px;">
+            {{ form.submit(class="btn btn-dark btn-block btn-primary")}}
+        </div>
+    </form>
+</div>
+{% endblock %}

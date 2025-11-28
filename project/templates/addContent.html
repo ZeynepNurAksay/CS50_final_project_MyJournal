@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Add Content Page
+{% endblock %}
+
+{% block content %}
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <div style="text-align: center;">
+                <p><span id="M" style="font-size: 40px;">M</span><span id="y" style="font-size: 30px;">y</span><span id="journal" style="color: black; font-size: 50px;">Workspace</span></p>
+            </div>
+            
+            <br>
+                {{ form.content(class="form-control", id="change-height") }}
+           
+            <div style="padding: 0; text-align: center; margin-top: 10px;">
+                {{ form.submit(class="btn btn-dark btn-block btn-primary")}}
+            </div>
+        </form>
+{% endblock %}
